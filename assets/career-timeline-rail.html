@@ -48,64 +48,64 @@
     // ===== Data =====
     var yearData = [
       { year: 2017, color: 'slate', role: 'PHD \u00b7 MELBOURNE', row: 0, col: 0,
-        tip: 'PhD in Chemical & Biomolecular Engineering, University of Melbourne. Completed December 2017.' },
+        tip: 'PhD, University of Melbourne.' },
       { year: 2018, color: 'lilac', role: 'POSTDOC \u00b7 EDINBURGH', row: 0, col: 1,
-        tip: 'Postdoctoral Research Associate, University of Edinburgh (January\u2013August 2018).' },
+        tip: 'Postdoctoral Research Associate, University of Edinburgh.' },
       { year: 2019, color: 'rose', row: 0, col: 2,
-        tip: 'Lecturer in Mechanical Engineering, University of Edinburgh. First full year as independent PI.' },
+        tip: 'First full year as independent PI.' },
       { year: 2020, color: 'rose', row: 0, col: 3,
-        tip: 'Lecturer in Mechanical Engineering, University of Edinburgh. Redesigned Thermofluids 3 course.' },
+        tip: 'Redesigned Thermofluids 3 course.' },
       { year: 2021, color: 'rose', row: 0, col: 4,
-        tip: 'Lecturer in Mechanical Engineering, University of Edinburgh. Two postdocs awarded Leverhulme Fellowships.' },
+        tip: 'Two postdocs awarded Leverhulme Fellowships.' },
       { year: 2022, color: 'rose', row: 1, col: 4,
-        tip: 'Lecturer in Mechanical Engineering, University of Edinburgh. Appointed PDRA Champion.' },
+        tip: 'Appointed PDRA Champion.' },
       { year: 2023, color: 'rose', row: 1, col: 3,
-        tip: 'Lecturer then Senior Lecturer, University of Edinburgh. Promoted 1 August 2023.' },
+        tip: 'Promoted to Senior Lecturer, 1 August 2023.' },
       { year: 2024, color: 'copper', row: 1, col: 2,
-        tip: 'Senior Lecturer in Mechanical Engineering. ERC Starting Grant NANO-COOL started in September 2024.' },
+        tip: 'ERC Starting Grant NANO-COOL started.' },
       { year: 2025, color: 'copper', row: 1, col: 1,
-        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Research visits to Japan (Osaka, Tokyo, Tsukuba, Fukuoka).' },
+        tip: 'Research visits to Japan (Osaka, Tokyo, Tsukuba, Fukuoka).' },
       { year: 2026, color: 'copper', row: 1, col: 0,
-        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Chair of 5th NEMD Conference and Summer School.' },
+        tip: 'Chair of 5th NEMD Conference and Summer School.' },
       // from: the entry stays hidden until that day
       { year: 2027, color: 'copper', row: 2, col: 0, from: '2027-01-01',
-        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena.' }
+        tip: 'Keynote at the Gordon Research Conference.' }
     ].filter(isLive);
 
     var transitions = [
       { fromYear: 2018, toYear: 2019, frac: 0.75, fromColor: 'lilac', toColor: 'rose',
         label: 'LECTURER', labelSide: 1,
-        tip: 'Appointed Lecturer (Assistant Professor) in Mechanical Engineering, University of Edinburgh, September 2018.' },
+        tip: 'Appointed Lecturer (Assistant Professor), September 2018.' },
       { fromYear: 2023, toYear: 2024, frac: 0.67, fromColor: 'rose', toColor: 'copper',
         label: 'SENIOR LECTURER', labelSide: 1,
-        tip: 'Promoted to Senior Lecturer (Associate Professor) in Mechanical Engineering, University of Edinburgh, 1 August 2023.' }
+        tip: 'Promoted to Senior Lecturer (Associate Professor), 1 August 2023.' }
     ];
 
     var milestones = [
       { yearFrac: 2018.75, side: 1,  label: 'First PhD student',
-        tip: 'Began supervising first PhD student (Sritay Mistry) at Edinburgh, September 2018.' },
+        tip: 'Sritay Mistry, September 2018.' },
       { yearFrac: 2018.75, side: -1, label: 'BBC Scotland \u00b7 national press', url: 'https://www.bbc.co.uk/news/uk-scotland-edinburgh-east-fife-45471403',
-        tip: 'Acoustothermal atomization paper covered by BBC Scotland, The Times, Daily Express, Metro, The Sun, September 2018.' },
+        tip: 'Acoustothermal atomization paper covered by BBC Scotland, The Times, Daily Express, Metro, The Sun.' },
       { yearFrac: 2019.08, side: 1,  label: 'EPSRC eCSE (\u00a3100K)', extraLen: 30,
-        tip: 'First grant (Co-I): EPSRC Embedded CSE programme for efficient multi-scale simulations, January 2019.' },
+        tip: 'First grant (Co-I), January 2019.' },
       { yearFrac: 2021.08, side: 1,  label: 'Leverhulme Fellows \u00d72',
-        tip: 'Both supervised postdocs (Datta, Perumanath) awarded Leverhulme Trust Early Career Fellowships, January 2021.' },
+        tip: 'Both postdocs (Datta, Perumanath) awarded Leverhulme Trust Early Career Fellowships.' },
       { yearFrac: 2021.17, side: -1, label: 'Nanobubble press', url: 'https://www.eurekalert.org/news-releases/691043',
-        tip: 'Acoustothermal nanobubble nucleation paper covered by EurekAlert, ScienceDaily, Phys.org, February 2021.' },
+        tip: 'Nanobubble nucleation paper covered by EurekAlert, ScienceDaily, Phys.org.' },
       { yearFrac: 2022.75, side: 1,  label: 'PDRA Champion',
-        tip: 'Appointed PDRA Champion for the School of Engineering, advocate for postdoc welfare and career development, September 2022.' },
+        tip: 'School of Engineering, 2022.' },
       { yearFrac: 2023.58, side: 1,  label: 'Cicada press', url: 'https://theconversation.com/cicadas-could-hold-the-secret-to-self-cleaning-surfaces-new-study-207435',
-        tip: 'Self-cleaning cicada wing paper covered by Phys.org and TechXplore, with an invited article in The Conversation by a postdoc in my group, 2023.' },
+        tip: 'Cicada wing paper covered by Phys.org and TechXplore, with an invited article in The Conversation by a postdoc in my group.' },
       { yearFrac: 2024.08, side: -1, label: 'ERC Evaluator \u00b7 EPSRC College',
-        tip: 'Appointed ERC Expert Evaluator and EPSRC Peer Review College member, January 2024.' },
+        tip: 'Appointed 2024.' },
       { yearFrac: 2024.67, side: 1,  label: 'ERC Starting Grant (\u00a31.27M)',
-        tip: 'ERC Starting Grant NANO-COOL (2023 call; \u00a31,270,000; 1 September 2024 to 31 August 2029) for nanoscale cooling research.' },
+        tip: 'NANO-COOL, 1 September 2024 to 31 August 2029.' },
       { yearFrac: 2026, side: 1,  label: 'NEMD Conference Chair', extraLen: 30,
-        tip: 'Chair of 5th NEMD Conference, Edinburgh, July 2026.' },
+        tip: '5th NEMD Conference, Edinburgh, July 2026.' },
       { yearFrac: 2027, side: 1,  label: 'GRC Keynote', from: '2027-01-01',
-        tip: 'Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena, Tuscany, January 2027.' },
+        tip: 'Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena, Tuscany, January 2027.' },
       { yearFrac: 2027, side: 1,  label: 'Royal Society Summer Science Exhibition', from: '2027-01-01',
-        tip: 'When Bubbles Bite selected for the Royal Society Summer Science Exhibition 2027 (London, 29 June to 4 July 2027), with Dr Duncan Dockar.' }
+        tip: 'When Bubbles Bite, London, 29 June to 4 July 2027, with Dr Duncan Dockar.' }
     ].filter(isLive);
 
     // ===== Compute static positions =====
@@ -497,7 +497,9 @@
       var anchor = 'middle';
       if (m.ex > W - 120) anchor = 'end';
       else if (m.ex < 120) anchor = 'start';
-      g.appendChild(makeText(0, labelY, m.label, m.url ? COLORS.copper : '#c0c0c8', 11, 'body', { anchor: anchor }));
+      // A label that starts or ends at the dot is nudged clear of the branch line of a highlight stacked above it
+      var labelX = anchor === 'start' ? 5 : (anchor === 'end' ? -5 : 0);
+      g.appendChild(makeText(labelX, labelY, m.label, m.url ? COLORS.copper : '#c0c0c8', 11, 'body', { anchor: anchor }));
 
       if (m.url) {
         g.addEventListener('click', function() { window.open(m.url, '_blank', 'noopener'); });
