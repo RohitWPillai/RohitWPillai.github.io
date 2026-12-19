@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0551b2f8dc6c3919b4d49e35c639026d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ab16a1a95c2257d0369bf9222269502.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -165,6 +165,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#section-10" id="toc-section-10" class="nav-link" data-scroll-target="#section-10">2015</a></li>
   </ul></li>
   <li><a href="#workshop-papers" id="toc-workshop-papers" class="nav-link" data-scroll-target="#workshop-papers">Workshop Papers</a></li>
+  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
   <li><a href="#book-chapters" id="toc-book-chapters" class="nav-link" data-scroll-target="#book-chapters">Book Chapters</a></li>
   <li><a href="#thesis" id="toc-thesis" class="nav-link" data-scroll-target="#thesis">Thesis</a></li>
   </ul>
@@ -198,6 +199,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="pub-stat">
 <span class="pub-count" data-target="1">0</span><span class="pub-label">Workshop Paper</span>
+</div>
+<div class="pub-stat">
+<span class="pub-count" data-target="1">0</span><span class="pub-label">Software</span>
 </div>
 <div class="pub-stat">
 <span class="pub-count" data-target="1">0</span><span class="pub-label">Book Chapter</span>
@@ -284,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="pub-card">
 <img class="pub-thumb" src="images/papers/17-ice-nucleation-vibration.jpg" alt="Vibration-induced heterogeneous ice nucleation">
 <div class="pub-text">
-<p>[17] <strong>Nanoscale insights into vibration-induced heterogeneous ice nucleation</strong> Chen P, <u>Pillai R</u>, Datta S <a href="https://www.rsc.org/journals-books-databases/about-journals/nanoscale/"><em>Nanoscale</em></a> 17, 14172 (2025) | <a href="https://doi.org/10.1039/D5NR00326A">DOI</a> | <a href="https://datashare.ed.ac.uk/handle/10283/9012">Data</a></p>
+<p>[17] <strong>Nanoscale insights into vibration-induced heterogeneous ice nucleation</strong> Chen P, <u>Pillai R</u>, Datta S <a href="https://www.rsc.org/journals-books-databases/about-journals/nanoscale/"><em>Nanoscale</em></a> 17, 14172–14182 (2025) | <a href="https://doi.org/10.1039/D5NR00326A">DOI</a> | <a href="https://datashare.ed.ac.uk/handle/10283/9012">Data</a></p>
 </div>
 </div>
 </section>
@@ -419,6 +423,15 @@ document.addEventListener('DOMContentLoaded', function() {
 <img class="pub-thumb" src="images/papers/workshop-scoring-each-decision.jpg" alt="The loop that builds a machine-learned interatomic potential, with the decision beneath each step">
 <div class="pub-text">
 <p><strong>Scoring each decision, not just the loop: testing agents’ scientific judgement in simulation discovery loops</strong> <u>Pillai R</u>, Hermann A, Kirsz M, Hulikal Chakrapani T, He F <a href="https://nextgendiscloop.github.io/"><em>ELLIS UnConference 2026, Next Generation of Discovery Loops workshop</em></a> Paris, non-archival (2026) | <a href="https://doi.org/10.5281/zenodo.24458686">DOI</a></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="software" class="level2">
+<h2 class="anchored" data-anchor-id="software">Software</h2>
+<div class="pub-card">
+<div class="pub-text">
+<p><strong>Looks Right: an open test of AI agents’ scientific judgement in atomistic simulation</strong> <u>Pillai R</u> Version 0.2.2 (2026) | <a href="https://github.com/RohitWPillai/looks-right">GitHub</a> | <a href="https://doi.org/10.5281/zenodo.23835984">DOI</a></p>
 </div>
 </div>
 <hr>
@@ -616,50 +629,9 @@ document.addEventListener('DOMContentLoaded', function() {
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -667,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -676,7 +648,8 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>

@@ -261,31 +261,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ===== Ambient particles toggle button (navbar) ===== */
-.ambient-toggle {
-  background: none;
-  border: none;
-  color: #d4a03a;
-  cursor: pointer;
-  padding: 0.3rem 0.45rem;
-  margin-right: 0.2rem;
-  opacity: 0.7;
-  transition: opacity 0.2s, color 0.2s;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-}
-.ambient-toggle:hover {
-  opacity: 1;
-}
-.ambient-toggle.off {
-  opacity: 0.35;
-  color: #888;
-}
-.ambient-toggle.off:hover {
-  opacity: 0.6;
-}
-
 /* ===== Content above ambient particles ===== */
 /* The ambient-dust canvas is position:fixed z-index:10.
    Quarto's Bootstrap sets main.column-page-left to z-index:0 (with opacity:.999
@@ -342,7 +317,7 @@ html {
 
 
 @media (max-width: 576px) {
-  .pub-stats { gap: 1.4rem; }
+  .pub-stats { gap: 1rem 1.4rem; flex-wrap: wrap; }
   .pub-count { font-size: 2.2rem; }
   .pub-label { font-size: 0.7rem; max-width: 6.5rem; line-height: 1.35; }
 }

@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0551b2f8dc6c3919b4d49e35c639026d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ab16a1a95c2257d0369bf9222269502.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -145,6 +145,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#methods" id="toc-methods" class="nav-link active" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#ai-agents-in-simulation" id="toc-ai-agents-in-simulation" class="nav-link" data-scroll-target="#ai-agents-in-simulation">AI Agents in Simulation</a></li>
   <li><a href="#group-website" id="toc-group-website" class="nav-link" data-scroll-target="#group-website">Group Website</a></li>
   </ul>
 </nav>
@@ -213,6 +214,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="ai-agents-in-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="ai-agents-in-simulation">AI Agents in Simulation</h2>
+<p>Before a simulation’s number is used, a scientist must judge it: did the run go on long enough, is the number the quantity it is reported to be. AI agents are starting to make that judgement, and the people overseeing them need to know where it fails. An emerging research interest of mine is testing this: <a href="https://github.com/RohitWPillai/looks-right">Looks Right</a> scores an agent’s judgement of finished molecular dynamics runs against an answer key, and the <a href="https://doi.org/10.5281/zenodo.24458686">ELLIS 2026 workshop paper</a> argues that each decision in a simulation discovery loop should be scored on its own, against an answer fixed in advance.</p>
 <hr>
 </section>
 <section id="group-website" class="level2">
@@ -398,50 +404,9 @@ ul.task-list li input[type="checkbox"] {
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -449,7 +414,7 @@ ul.task-list li input[type="checkbox"] {
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -458,7 +423,8 @@ ul.task-list li input[type="checkbox"] {
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>

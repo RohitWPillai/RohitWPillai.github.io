@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0551b2f8dc6c3919b4d49e35c639026d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ab16a1a95c2257d0369bf9222269502.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -231,7 +231,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="phd-students-1" class="level3">
 <h3 class="anchored" data-anchor-id="phd-students-1">PhD Students</h3>
 <p><strong>Pengxu Chen</strong> (2022-2026) Using nanoscale vibrations to reduce surface icing</p>
-<p><strong>Abdullah El-Rifai</strong> (2020-2024) Thermal resistance at liquid-solid interfaces <em>Left for: Renewables Consultant, Wood PLC</em></p>
+<p><strong>Abdullah El-Rifai</strong> (2020-2024) Thermal resistance at liquid-solid interfaces <em>Left for: Renewable Energy Consultant, Wood Plc</em></p>
 <p><strong>Patrick Sullivan</strong> (2019-2023) Formation and growth of vapour bubbles <em>Left for: PDRA → <a href="https://www.durham.ac.uk/staff/patrick-j-sullivan/">Assistant Professor, Durham University</a></em></p>
 <p><strong>Vasileios-Martin Nikiforidis</strong> (2017-2021) Ice growth on surfaces <em>Left for: Postdoc, University of Cyprus</em></p>
 <p><strong>Sritay Mistry</strong> (2018-2022) Flows through nanomaterials <em>Left for: PDRA, Brunel University</em></p>
@@ -424,50 +424,9 @@ ul.task-list li input[type="checkbox"] {
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -475,7 +434,7 @@ ul.task-list li input[type="checkbox"] {
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -484,7 +443,8 @@ ul.task-list li input[type="checkbox"] {
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>
@@ -716,7 +676,10 @@ main .level2.revealed {
     var ACTIVE_OPACITY = 1.0, FADED_OPACITY = 0.45;
     var ACTIVE_BOND = 0.35, FADED_BOND = 0.10;
     var BOND_WIDTH_ACTIVE = 2.5, BOND_WIDTH_MIN = 1.2;
-    var YEAR_MIN = 2018, YEAR_MAX = 2026;
+    // Today's date; ?asof=YYYY-MM-DD previews the page as it will look on that date
+    var ASOF = (window.location.search.match(/[?&]asof=(\d{4}-\d{2}-\d{2})/) || [])[1];
+    var NOW = ASOF ? new Date(ASOF + 'T12:00:00') : new Date();
+    var YEAR_MIN = 2018, YEAR_MAX = Math.max(2026, NOW.getFullYear());
 
     var COLORS = {
       copper:  { light: '#e8a080', base: '#c07050', dark: '#784030', glow: 'rgba(192,112,80,0.3)' },
@@ -734,11 +697,15 @@ main .level2.revealed {
       { id: 'sd', name: 'Saikat Datta', role: 'Postdoc \u2192 Leverhulme ECF \u2192 PI', topic: 'Acoustothermal nanobubbles', startYear: 2018, endYear: 2024, now: 'Senior Lecturer, Swansea University', url: 'https://www.swansea.ac.uk/staff/saikat.datta/', photo: 'images/team/sd.jpg', color: 'lilac', r: POSTDOC_R, roles: [{ from: 2018, to: 2024, color: 'lilac' }, { from: 2025, to: null, color: 'copper' }] },
       { id: 'sm', name: 'Sritay Mistry', role: 'PhD Student', topic: 'Flows through nanomaterials', startYear: 2018, endYear: 2022, now: 'PDRA, Brunel University', url: 'https://multiscaleflowx.github.io/team/mistry-sritay/', photo: 'images/team/sm.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2018, to: 2022, color: 'slate' }, { from: 2023, to: null, color: 'lilac' }] },
       { id: 'ps', name: 'Patrick Sullivan', role: 'PhD \u2192 PDRA \u2192 PI', topic: 'Formation and growth of vapour bubbles', startYear: 2019, endYear: 2023, now: 'Asst. Professor, Durham University', url: 'https://www.durham.ac.uk/staff/patrick-j-sullivan/', photo: 'images/team/ps.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2019, to: 2023, color: 'slate' }, { from: 2024, to: 2025, color: 'lilac' }, { from: 2026, to: null, color: 'copper' }] },
-      { id: 'ae', name: 'Abdullah El-Rifai', role: 'PhD Student', topic: 'Thermal resistance at liquid-solid interfaces', startYear: 2020, endYear: 2024, now: 'Renewables Consultant, Wood PLC', url: 'https://uk.linkedin.com/in/abdullahelrifai', photo: 'images/team/ae.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2020, to: 2024, color: 'slate' }, { from: 2025, to: null, color: 'neutral' }] },
+      { id: 'ae', name: 'Abdullah El-Rifai', role: 'PhD Student', topic: 'Thermal resistance at liquid-solid interfaces', startYear: 2020, endYear: 2024, now: 'Renewable Energy Consultant, Wood Plc', url: 'https://uk.linkedin.com/in/abdullahelrifai', photo: 'images/team/ae.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2020, to: 2024, color: 'slate' }, { from: 2025, to: null, color: 'neutral' }] },
       { id: 'pc', name: 'Pengxu Chen', role: 'PhD Student', topic: 'Nanoscale vibrations to reduce surface icing', startYear: 2022, endYear: 2026, url: 'https://multiscaleflowx.github.io/team/chen-pengxu/', photo: 'images/team/pc.jpg', color: 'slate', r: PHD_R },
       { id: 'tc', name: 'Thejas Chakrapani', role: 'Postdoc', topic: 'Spectral heat flows at solid-liquid interfaces', startYear: 2024, endYear: null, url: 'https://multiscaleflowx.github.io/team/thejas-hulikal-chakrapani/', photo: 'images/team/tc.png', color: 'lilac', r: POSTDOC_R },
       { id: 'zl', name: 'Zhaolun Li', role: 'PhD Student', topic: 'Machine learning potentials for solid-liquid interfaces', startYear: 2025, endYear: null, url: 'https://multiscaleflowx.github.io/team/zhaolun-li/', photo: 'images/team/zl.jpg', color: 'slate', r: PHD_R }
     ];
+    // A member given startDate: 'YYYY-MM-DD' stays hidden until that day
+    members = members.filter(function(m) {
+      return !m.startDate || NOW >= new Date(m.startDate + 'T00:00:00');
+    });
 
     // ===== Dynamic layout: positions computed per-year in updateForYear =====
     var ANGLE_LERP = 0.10;
@@ -1140,8 +1107,8 @@ main .level2.revealed {
         // Classify state
         if (year < m.startYear) {
           m.state = 'unborn';
-        // In the latest year, someone who left that year already shows as alumni
-        } else if (m.endYear === null || year < m.endYear || (year === m.endYear && year < YEAR_MAX)) {
+        // A member stays on the team ring through the calendar year they leave
+        } else if (m.endYear === null || year <= m.endYear) {
           m.state = 'active';
           innerList.push(m);
         } else {

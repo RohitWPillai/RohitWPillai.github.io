@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0551b2f8dc6c3919b4d49e35c639026d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ab16a1a95c2257d0369bf9222269502.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -169,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
      <span class="about-link-text">esearchGate</span>
   </a>
   <a href="https://eng.ed.ac.uk/about/people/dr-rohit-pillai" class="about-link" rel="" target="">
-    <i class="bi bi-building"></i>
+    <i class="bi bi-bank2"></i>
      <span class="about-link-text">Edinburgh</span>
   </a>
   <a href="https://multiscaleflowx.github.io" class="about-link" rel="" target="">
@@ -415,50 +415,9 @@ document.addEventListener('DOMContentLoaded', function() {
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -466,7 +425,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -475,7 +434,8 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>
@@ -1919,8 +1879,19 @@ document.addEventListener('DOMContentLoaded', function() {
     'bi-github': '\uF3ED',
     'bi-mortarboard-fill': '\uF6FD',
     'bi-r-circle': '\uF80F',
-    'bi-building': '\uF1DD',
+    'bi-bank2': '\uF62F',
     'bi-people-fill': '\uF4CF'
+  };
+
+  // Bootstrap Icons 1.11.3 path data (16x16 viewBox). Icons are drawn as
+  // shapes, not font glyphs: rotated glyphs rasterise grainy on the steep
+  // left side of the ring. The glyph stays as an invisible spacer.
+  var iconPaths = {
+    'bi-github': 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8',
+    'bi-mortarboard-fill': 'M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917zM4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466z',
+    'bi-r-circle': 'M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.5 4.002h3.11c1.71 0 2.741.973 2.741 2.46 0 1.138-.667 1.94-1.495 2.24L11.5 12H9.98L8.52 8.924H6.836V12H5.5zm1.335 1.09v2.777h1.549c.995 0 1.573-.463 1.573-1.36 0-.913-.596-1.417-1.537-1.417z',
+    'bi-bank2': 'M8.277.084a.5.5 0 0 0-.554 0l-7.5 5A.5.5 0 0 0 .5 6h1.875v7H1.5a.5.5 0 0 0 0 1h13a.5.5 0 1 0 0-1h-.875V6H15.5a.5.5 0 0 0 .277-.916zM12.375 6v7h-1.25V6zm-2.5 0v7h-1.25V6zm-2.5 0v7h-1.25V6zm-2.5 0v7h-1.25V6zM8 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2M.5 15a.5.5 0 0 0 0 1h15a.5.5 0 1 0 0-1z',
+    'bi-people-fill': 'M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5'
   };
 
   // Read links from existing Quarto-generated elements
@@ -1929,17 +1900,18 @@ document.addEventListener('DOMContentLoaded', function() {
   for (var i = 0; i < linkEls.length; i++) {
     var textEl = linkEls[i].querySelector('.about-link-text');
     var iconEl = linkEls[i].querySelector('i[class*="bi-"]');
-    var iconChar = '';
+    var iconChar = '', iconKey = '';
     if (iconEl) {
       var classes = iconEl.className.split(' ');
       for (var j = 0; j < classes.length; j++) {
-        if (iconMap[classes[j]]) { iconChar = iconMap[classes[j]]; break; }
+        if (iconMap[classes[j]]) { iconChar = iconMap[classes[j]]; iconKey = classes[j]; break; }
       }
     }
     links.push({
       text: (textEl ? textEl.textContent : '').toUpperCase(),
       href: linkEls[i].href,
-      icon: iconChar
+      icon: iconChar,
+      iconKey: iconKey
     });
   }
   if (links.length === 0) return;
@@ -1993,9 +1965,11 @@ document.addEventListener('DOMContentLoaded', function() {
     '.halo-seg text { transition: ' + (reduceMotion ? 'none' : 'fill 0.3s ease') + '; cursor: pointer; }' +
     '.halo-seg:hover path.halo-bg { stroke: rgba(232, 234, 240, 0.95); }' +
     '.halo-seg:hover path.halo-outline { stroke-opacity: 0; }' +
-    '.halo-seg:hover text { fill: #2d3047; }';
+    '.halo-seg:hover text { fill: #2d3047; }' +
+    '.halo-seg path.halo-icon { transition: ' + (reduceMotion ? 'none' : 'fill 0.3s ease') + '; }';
   svg.appendChild(style);
 
+  var iconTexts = [];
   for (var i = 0; i < links.length; i++) {
     var a1 = i * (seg + gap) + gap / 2;
     var a2 = a1 + seg;
@@ -2042,6 +2016,7 @@ document.addEventListener('DOMContentLoaded', function() {
       iconSpan.setAttribute('font-family', 'bootstrap-icons');
       iconSpan.setAttribute('font-size', '16.5');
       iconSpan.setAttribute('letter-spacing', '0');
+      if (iconPaths[links[i].iconKey]) iconSpan.setAttribute('fill-opacity', '0');
       iconSpan.textContent = links[i].icon + ' ';
       tp.appendChild(iconSpan);
     }
@@ -2072,6 +2047,7 @@ document.addEventListener('DOMContentLoaded', function() {
     anchor.appendChild(bgPath);
     anchor.appendChild(text);
     svg.appendChild(anchor);
+    if (iconPaths[links[i].iconKey]) iconTexts.push({ text: text, anchor: anchor, d: iconPaths[links[i].iconKey] });
   }
 
   // Position: wrap the email-linked image in halo wrapper and overlay SVG
@@ -2081,6 +2057,31 @@ document.addEventListener('DOMContentLoaded', function() {
   imgParent.insertBefore(wrapper, emailLink);
   wrapper.appendChild(emailLink);
   wrapper.appendChild(svg);
+
+  // Draw each icon as a shape over its invisible glyph. Position and angle
+  // come from the laid-out text, so they follow the path. Each glyph fills a
+  // 1em square sitting on the baseline (Bootstrap Icons font metrics).
+  function placeIcons() {
+    var em = 16.5;
+    for (var k = 0; k < iconTexts.length; k++) {
+      var it = iconTexts[k];
+      if (it.g) it.anchor.removeChild(it.g);
+      var pos = it.text.getStartPositionOfChar(0);
+      var rot = it.text.getRotationOfChar(0);
+      var g = document.createElementNS(ns, 'g');
+      g.setAttribute('transform', 'translate(' + f(pos.x) + ' ' + f(pos.y) + ') rotate(' + f(rot) + ') ' +
+        'translate(0 ' + f(-em) + ') scale(' + (em / 16) + ')');
+      var ip = document.createElementNS(ns, 'path');
+      ip.setAttribute('class', 'halo-icon');
+      ip.setAttribute('d', it.d);
+      g.appendChild(ip);
+      it.anchor.appendChild(g);
+      it.g = g;
+    }
+  }
+  placeIcons();
+  // Re-place once web fonts load: label width shifts the icon's start point
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIcons);
 
   // Frosted glass nameplate below photo
   var nameplate = document.createElement('div');

@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0551b2f8dc6c3919b4d49e35c639026d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ab16a1a95c2257d0369bf9222269502.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -148,6 +148,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#research-funding" id="toc-research-funding" class="nav-link" data-scroll-target="#research-funding">Research Funding</a></li>
   <li><a href="#talks" id="toc-talks" class="nav-link" data-scroll-target="#talks">Talks</a></li>
   <li><a href="#academic-citizenship" id="toc-academic-citizenship" class="nav-link" data-scroll-target="#academic-citizenship">Academic Citizenship</a></li>
+  <li><a href="#public-engagement" id="toc-public-engagement" class="nav-link" data-scroll-target="#public-engagement">Public Engagement</a></li>
   <li><a href="#in-the-press" id="toc-in-the-press" class="nav-link" data-scroll-target="#in-the-press">In the Press</a></li>
   </ul>
 </nav>
@@ -261,6 +262,34 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 <div class="st-period">
 
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="public-engagement" class="level2">
+<h2 class="anchored" data-anchor-id="public-engagement">Public Engagement</h2>
+<div class="press-cards">
+<div class="press-card">
+<div class="press-year">
+2027
+</div>
+<div class="press-outlets">
+Royal Society Summer Science Exhibition, London
+</div>
+<div class="press-topic">
+“When Bubbles Bite”, selected for the exhibition of 29 June to 4 July 2027, with Dr Duncan Dockar.
+</div>
+</div>
+<div class="press-card">
+<div class="press-year">
+2026
+</div>
+<div class="press-outlets">
+<a href="https://multiscaleflowx.github.io/when-bubbles-bite/">Edinburgh Science Festival</a>
+</div>
+<div class="press-topic">
+“When Bubbles Bite”, an interactive cavitation exhibit co-led with Dr Duncan Dockar, shown at Dynamic Earth, 10 to 13 April 2026.
 </div>
 </div>
 </div>
@@ -483,50 +512,9 @@ Acoustothermal atomization
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -534,7 +522,7 @@ Acoustothermal atomization
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -543,7 +531,8 @@ Acoustothermal atomization
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>
@@ -766,6 +755,11 @@ main .level2.revealed {
     if (!container) return;
 
     // ===== Configuration =====
+    // Today's date; ?asof=YYYY-MM-DD previews the page as it will look on that date
+    var ASOF = (window.location.search.match(/[?&]asof=(\d{4}-\d{2}-\d{2})/) || [])[1];
+    var NOW = ASOF ? new Date(ASOF + 'T12:00:00') : new Date();
+    function isLive(d) { return !d.from || NOW >= new Date(d.from + 'T00:00:00'); }
+
     var W = 750, H = 480;
     var LINE_W = 8;
     var STOP_R = 11;
@@ -778,7 +772,8 @@ main .level2.revealed {
     var FOLD_EXT = 20;
     var FOLD_R = 45;
     // No Brownian motion — static rail map (not atoms)
-    var ROW1_Y = 130, ROW2_Y = 350;
+    var ROW_Y = [130, 350, 570];
+    var ROW1_Y = ROW_Y[0];
     var X_PAD = 80;
     var COLS = 5;
     var COL_W = (W - 2 * X_PAD) / (COLS - 1);
@@ -811,12 +806,15 @@ main .level2.revealed {
       { year: 2023, color: 'rose', row: 1, col: 3,
         tip: 'Lecturer then Senior Lecturer, University of Edinburgh. Promoted 1 August 2023.' },
       { year: 2024, color: 'copper', row: 1, col: 2,
-        tip: 'Senior Lecturer in Mechanical Engineering. ERC Starting Grant awarded August 2024.' },
+        tip: 'Senior Lecturer in Mechanical Engineering. ERC Starting Grant NANO-COOL started in September 2024.' },
       { year: 2025, color: 'copper', row: 1, col: 1,
         tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Research visits to Japan (Osaka, Tokyo, Tsukuba, Fukuoka).' },
       { year: 2026, color: 'copper', row: 1, col: 0,
-        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Chair of 5th NEMD Conference and Summer School.' }
-    ];
+        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Chair of 5th NEMD Conference and Summer School.' },
+      // from: the entry stays hidden until that day
+      { year: 2027, color: 'copper', row: 2, col: 0, from: '2027-01-01',
+        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena.' }
+    ].filter(isLive);
 
     var transitions = [
       { fromYear: 2018, toYear: 2019, frac: 0.75, fromColor: 'lilac', toColor: 'rose',
@@ -833,7 +831,7 @@ main .level2.revealed {
       { yearFrac: 2018.75, side: -1, label: 'BBC Scotland \u00b7 national press', url: 'https://www.bbc.co.uk/news/uk-scotland-edinburgh-east-fife-45471403',
         tip: 'Acoustothermal atomization paper covered by BBC Scotland, The Times, Daily Express, Metro, The Sun, September 2018.' },
       { yearFrac: 2019.08, side: 1,  label: 'EPSRC eCSE (\u00a3100K)', extraLen: 30,
-        tip: 'First PI grant: EPSRC Embedded CSE programme for efficient multi-scale simulations, January 2019.' },
+        tip: 'First grant (Co-I): EPSRC Embedded CSE programme for efficient multi-scale simulations, January 2019.' },
       { yearFrac: 2021.08, side: 1,  label: 'Leverhulme Fellows \u00d72',
         tip: 'Both supervised postdocs (Datta, Perumanath) awarded Leverhulme Trust Early Career Fellowships, January 2021.' },
       { yearFrac: 2021.17, side: -1, label: 'Nanobubble press', url: 'https://www.eurekalert.org/news-releases/691043',
@@ -841,19 +839,24 @@ main .level2.revealed {
       { yearFrac: 2022.75, side: 1,  label: 'PDRA Champion',
         tip: 'Appointed PDRA Champion for the School of Engineering, advocate for postdoc welfare and career development, September 2022.' },
       { yearFrac: 2023.58, side: 1,  label: 'Cicada press', url: 'https://theconversation.com/cicadas-could-hold-the-secret-to-self-cleaning-surfaces-new-study-207435',
-        tip: 'Self-cleaning cicada wing paper covered by The Conversation, Phys.org, TechXplore, July 2023.' },
+        tip: 'Self-cleaning cicada wing paper covered by Phys.org and TechXplore, with an invited article in The Conversation by a postdoc in my group, 2023.' },
       { yearFrac: 2024.08, side: -1, label: 'ERC Evaluator \u00b7 EPSRC College',
         tip: 'Appointed ERC Expert Evaluator and EPSRC Peer Review College member, January 2024.' },
       { yearFrac: 2024.67, side: 1,  label: 'ERC Starting Grant (\u00a31.27M)',
-        tip: 'Awarded ERC Starting Grant NANO-COOL (2024\u20132029, \u00a31,270,000) for nanoscale cooling research, August 2024.' },
+        tip: 'ERC Starting Grant NANO-COOL (2023 call; \u00a31,270,000; 1 September 2024 to 31 August 2029) for nanoscale cooling research.' },
       { yearFrac: 2026, side: 1,  label: 'NEMD Conference Chair', extraLen: 30,
-        tip: 'Chair of 5th NEMD Conference, Edinburgh, July 2026.' }
-    ];
+        tip: 'Chair of 5th NEMD Conference, Edinburgh, July 2026.' },
+      { yearFrac: 2027, side: 1,  label: 'GRC Keynote', from: '2027-01-01',
+        tip: 'Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena, Tuscany, January 2027.' },
+      { yearFrac: 2027, side: 1,  label: 'Royal Society Summer Science Exhibition', from: '2027-01-01',
+        tip: 'When Bubbles Bite selected for the Royal Society Summer Science Exhibition 2027 (London, 29 June to 4 July 2027), with Dr Duncan Dockar.' }
+    ].filter(isLive);
 
     // ===== Compute static positions =====
     yearData.forEach(function(d) {
       d.ex = X_PAD + d.col * COL_W;
-      d.ey = d.row === 0 ? ROW1_Y : ROW2_Y;
+      d.ey = ROW_Y[d.row];
+      if (ROW_Y[d.row] + 130 > H) H = ROW_Y[d.row] + 130;
     });
 
     var yearMap = {};
@@ -1063,7 +1066,9 @@ main .level2.revealed {
     function hideTip() { tooltip.classList.remove('visible'); }
 
     // ===== Rail backbone (static) =====
-    var foldIdx = 4;
+    // A fold joins two rows: it turns right at the last column and left at the first
+    function isFold(from, to) { return from.row !== to.row; }
+    function foldDir(from) { return from.col === 0 ? -1 : 1; }
 
     function findTransition(fromYear, toYear) {
       for (var i = 0; i < transitions.length; i++) {
@@ -1077,15 +1082,16 @@ main .level2.revealed {
       var trans = findTransition(from.year, to.year);
       var segEls = [];
 
-      if (i === foldIdx) {
+      if (isFold(from, to)) {
         var path = document.createElementNS(NS, 'path');
         var fx = from.ex, fy1 = from.ey, fy2 = to.ey;
+        var fd = foldDir(from), sweep = fd > 0 ? 1 : 0;
         path.setAttribute('d',
           'M ' + fx + ' ' + fy1 +
-          ' L ' + (fx + FOLD_EXT) + ' ' + fy1 +
-          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 1 ' + (fx + FOLD_EXT + FOLD_R) + ' ' + (fy1 + FOLD_R) +
-          ' L ' + (fx + FOLD_EXT + FOLD_R) + ' ' + (fy2 - FOLD_R) +
-          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 1 ' + (fx + FOLD_EXT) + ' ' + fy2 +
+          ' L ' + (fx + fd * FOLD_EXT) + ' ' + fy1 +
+          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 ' + sweep + ' ' + (fx + fd * (FOLD_EXT + FOLD_R)) + ' ' + (fy1 + FOLD_R) +
+          ' L ' + (fx + fd * (FOLD_EXT + FOLD_R)) + ' ' + (fy2 - FOLD_R) +
+          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 ' + sweep + ' ' + (fx + fd * FOLD_EXT) + ' ' + fy2 +
           ' L ' + fx + ' ' + fy2);
         path.setAttribute('fill', 'none');
         path.setAttribute('stroke', COLORS[from.color]);
@@ -1305,24 +1311,25 @@ main .level2.revealed {
 
     for (var pi = 0; pi < yearData.length - 1; pi++) {
       var pf = yearData[pi], pt = yearData[pi + 1];
-      if (pi === foldIdx) {
-        var extX = pf.ex + FOLD_EXT;
+      if (isFold(pf, pt)) {
+        var pd = foldDir(pf);
+        var extX = pf.ex + pd * FOLD_EXT;
         pathDist += FOLD_EXT;
         pathWaypoints.push({ x: extX, y: pf.ey, dist: pathDist });
         var cx1 = extX, cy1 = pf.ey + FOLD_R, arcLen = Math.PI * FOLD_R / 2;
         for (var s = 1; s <= 12; s++) {
           var angle = -Math.PI / 2 + s * (Math.PI / 2) / 12;
           pathDist += arcLen / 12;
-          pathWaypoints.push({ x: cx1 + FOLD_R * Math.cos(angle), y: cy1 + FOLD_R * Math.sin(angle), dist: pathDist });
+          pathWaypoints.push({ x: cx1 + pd * FOLD_R * Math.cos(angle), y: cy1 + FOLD_R * Math.sin(angle), dist: pathDist });
         }
         var vertLen = (pt.ey - FOLD_R) - (pf.ey + FOLD_R);
         pathDist += vertLen;
-        pathWaypoints.push({ x: extX + FOLD_R, y: pt.ey - FOLD_R, dist: pathDist });
+        pathWaypoints.push({ x: extX + pd * FOLD_R, y: pt.ey - FOLD_R, dist: pathDist });
         var cx2 = extX, cy2 = pt.ey - FOLD_R;
         for (var s = 1; s <= 12; s++) {
           var angle = s * (Math.PI / 2) / 12;
           pathDist += arcLen / 12;
-          pathWaypoints.push({ x: cx2 + FOLD_R * Math.cos(angle), y: cy2 + FOLD_R * Math.sin(angle), dist: pathDist });
+          pathWaypoints.push({ x: cx2 + pd * FOLD_R * Math.cos(angle), y: cy2 + FOLD_R * Math.sin(angle), dist: pathDist });
         }
         pathDist += FOLD_EXT;
         pathWaypoints.push({ x: pt.ex, y: pt.ey, dist: pathDist, si: pi + 1 });
@@ -1481,7 +1488,7 @@ main .level2.revealed {
     // Month M in year Y = Y + M/12 (Jan=1/12, Dec=12/12)
     var grants = [
       // PI grants
-      { title: 'ERC Starting Grant: NANO-COOL', short: 'NANO-COOL', funder: 'ERC', start: 2024 + 8/12, end: 2029 + 7/12, value: '£1.27M', role: 'PI', color: '#c07050' },
+      { title: 'ERC Starting Grant: NANO-COOL', short: 'NANO-COOL', funder: 'ERC', start: 2024 + 9/12, end: 2029 + 8/12, value: '£1.27M', role: 'PI', color: '#c07050' },
       { title: 'Spectral heat transfer at interfaces', short: 'Spectral ITR', funder: 'EPSRC/ARCHER2', start: 2024 + 1/12, end: 2024 + 12/12, value: '£32K', role: 'PI', color: '#c07050' },
       { title: 'Nano-engineering of surface de-icing', short: 'De-icing', funder: 'EPSRC/CIRRUS', start: 2021 + 6/12, end: 2022 + 6/12, value: '£35K', role: 'PI', color: '#c07050' },
       // Co-I grants
@@ -1489,7 +1496,7 @@ main .level2.revealed {
       { title: 'Stabilising Bulk Nanobubbles', short: 'Nanobubbles', funder: 'EPSRC/ARCHER2', start: 2025 + 2/12, end: 2026 + 2/12, value: '£38.6K', role: 'Co-I', color: '#a87080' },
       { title: 'Vibrations for freeze-desalination', short: 'Freeze-desal', funder: 'EPSRC/CIRRUS', start: 2023 + 9/12, end: 2024 + 9/12, value: '£50K', role: 'Co-I', color: '#a87080' },
       { title: 'Efficient Multi-Scale Simulations', short: 'eCSE', funder: 'EPSRC eCSE', start: 2019 + 1/12, end: 2019 + 12/12, value: '£100K', role: 'Co-I', color: '#a87080' },
-      { title: 'Nano-Engineered Flow Technologies', short: 'NEFT', funder: 'EPSRC', start: 2019 + 1/12, end: 2020 + 12/12, value: '£100K', role: 'Co-I', color: '#a87080' }
+      { title: 'Nano-Engineered Flow Technologies', short: 'NEFT', funder: 'EPSRC programme grant (internal award)', start: 2019 + 1/12, end: 2020 + 12/12, value: '£100K', role: 'Co-I', color: '#a87080' }
     ];
 
     var YEAR_MIN = 2019, YEAR_MAX = 2030;
@@ -1556,7 +1563,8 @@ main .level2.revealed {
     function fracToDate(f) {
       var yr = Math.floor(f);
       var mo = Math.round((f - yr) * 12);
-      if (mo <= 1) return 'Jan ' + yr;
+      // Month 12 is stored as Y + 12/12, which is the next whole year
+      if (mo === 0) return 'Dec ' + (yr - 1);
       if (mo >= 12) return 'Dec ' + yr;
       return MONTHS[mo - 1] + ' ' + yr;
     }
@@ -1690,22 +1698,25 @@ main .level2.revealed {
       { title: 'Review & Examination', roles: [
         { title: 'ERC Expert Evaluator', body: 'European Research Council', desc: 'Expert evaluator for European Research Council grant proposals.', period: '2024\u2013present', tier: 'copper' },
         { title: 'EPSRC Peer Review College', body: 'UK Engineering & Physical Sciences Research Council', desc: 'College Member, reviewing proposals for UK research grants.', period: '2024\u2013present', tier: 'copper' },
+        { title: 'Executive Guest Editor', body: 'Applied Thermal Engineering, Elsevier special issue', desc: 'Sole guest editor of the special issue \u201cPredictive Modelling of Interfacial Heat and Mass Transfer at the Nanoscale\u201d.', period: '2026\u201327', tier: 'copper' },
         { title: 'External PhD Examiner', body: 'Imperial College London (2024) \u00b7 Brunel University (2026)', desc: 'Examine doctoral theses and conduct viva voce examinations.', period: '2024\u2013present', tier: 'rose' }
       ]},
       { title: 'Conference Organisation', roles: [
         { title: 'Conference Chair, NEMD 2026', body: '5th NEMD Conference, University of Edinburgh', desc: 'Chair of international conference on non-equilibrium molecular dynamics, covering multiphase flows, heat transfer, nucleation, and machine learning potentials.', period: '2026', tier: 'copper' },
-        { title: 'NEMD Summer School Director', body: 'University of Edinburgh / ARCHER2', desc: 'Two-day intensive school (39 participants) on NEMD fundamentals and machine learning potentials, with hands-on LAMMPS simulations on ARCHER2.', period: '2026', tier: 'rose' },
+        { title: 'NEMD Summer School Organiser and Lead', body: 'University of Edinburgh / Cirrus', desc: 'Two-day, ten-lecture school (39 participants) on NEMD fundamentals and machine learning potentials, with hands-on LAMMPS simulations on the Cirrus supercomputer; all practical materials are public.', period: '2026', tier: 'rose' },
+        { title: 'NEMD Community Website', body: 'International NEMD community website and mailing list', url: 'https://non-equilibrium-molecular-dynamics.github.io', desc: 'Maintains the community website and its mailing list: 175 members from about 60 institutions in at least 18 countries (December 2026).', period: '2026–present', tier: 'rose' },
         { title: 'Organising Committee, MNF 2025', body: 'Micro & Nano Flows Conference', desc: 'Member of organising committee for biennial international conference.', period: '2025', tier: 'lilac' },
-        { title: 'Organising Committee, NEMD 2024', body: '3rd NEMD Conference, London', desc: 'Member of organising committee for international conference on non-equilibrium molecular dynamics.', period: '2024', tier: 'lilac' }
+        { title: 'Co-organiser, NEMD 2024', body: '3rd UK Fluids Network SIG in NEMD meeting, Imperial College London', desc: 'Co-organised the third meeting of the UK Fluids Network special interest group on non-equilibrium molecular dynamics.', period: '2024', tier: 'lilac' }
       ]},
       { title: 'Committees & Advocacy', roles: [
         { title: 'Cross-College PDRA Lead', body: 'College of Science & Engineering, University of Edinburgh', desc: 'Chairs the cross-College PDRA Forum spanning all seven CSE Schools; leads staff and research-environment strategy for the postdoctoral community.', period: '2026\u2013present', tier: 'copper' },
         { title: 'PDRA Champion', body: 'School of Engineering, University of Edinburgh', desc: 'Advocate for postdoctoral researchers: welfare, career development, policy input at school level.', period: '2022\u20132026', tier: 'rose' },
+        { title: 'Colloquium Series Co-initiator', body: 'Edinburgh Fluid Dynamics Group · Schools of Engineering, Physics and Mathematics', desc: 'Cross-School seminar series published on Cassyni: 16 speakers and a community of 135 subscribers (December 2026).', period: '2023\u2013present', tier: 'rose' },
         { title: 'Staff Development Co-chair', body: 'School of Engineering, University of Edinburgh', desc: 'Co-chaired committee on staff training, mentoring schemes, and professional development.', period: '2022\u20132024', tier: 'rose' }
       ]},
       { title: 'Teaching & Mentoring', roles: [
         { title: 'Course Organiser, Thermofluids 3', body: 'School of Engineering, University of Edinburgh', desc: 'Redesigned third-year undergraduate course: MOOC-style videos, design-focused labs, physical demonstrations.', period: '2020\u20132024', tier: 'copper' },
-        { title: 'BEng/MEng Project Supervision', body: 'School of Engineering, University of Edinburgh', desc: '2\u20133 final-year projects annually on molecular dynamics, nanoscale heat transfer, and surface acoustics.', period: '2019\u2013present', tier: 'rose' },
+        { title: 'BEng/MEng Project Supervision', body: 'School of Engineering, University of Edinburgh', desc: '2\u20133 final-year projects annually on molecular dynamics, nanoscale heat transfer, and surface acoustics.', period: '2018\u2013present', tier: 'rose' },
         { title: 'Engineering Mathematics 2A', body: 'School of Engineering, University of Edinburgh', desc: 'Second-year course covering differential equations and linear algebra for engineers.', period: '2018\u20132023', tier: 'lilac' }
       ]}
     ];
@@ -1756,7 +1767,16 @@ main .level2.revealed {
 
         var bodyEl = document.createElement('div');
         bodyEl.className = 'dc-body';
-        bodyEl.textContent = role.body;
+        if (role.url) {
+          var bodyLink = document.createElement('a');
+          bodyLink.href = role.url;
+          bodyLink.target = '_blank';
+          bodyLink.rel = 'noopener';
+          bodyLink.textContent = role.body;
+          bodyEl.appendChild(bodyLink);
+        } else {
+          bodyEl.textContent = role.body;
+        }
         card.appendChild(bodyEl);
 
         // Expandable detail (shown on hover/focus)
@@ -1839,11 +1859,12 @@ main .level2.revealed {
       { city: "Glasgow", lat: 55.86, lon: -4.25, items: [
         { y: 2023, n: "UK Fluids Conference", t: "conference" },
         { y: 2023, n: "Scottish Fluid Mechanics Meeting", t: "conference" },
-        { y: 2019, n: "Hewitt\u2013Reese Spring School", t: "keynote" },
+        { y: 2019, n: "Hewitt\u2013Reese Spring School", t: "invited" },
         { y: 2019, n: "Univ. of Strathclyde Seminar", t: "invited" },
         { y: 2017, n: "Scottish Fluid Dynamics Meeting", t: "conference" }
       ]},
       { city: "Warwick", lat: 52.38, lon: -1.56, items: [
+        { y: 2025, n: "Warwick Fluids Group Seminar", t: "invited" },
         { y: 2019, n: "School of Engineering Seminar", t: "invited" },
         { y: 2018, n: "School of Engineering Seminar", t: "invited" }
       ]},
@@ -1896,8 +1917,8 @@ main .level2.revealed {
         { y: 2019, n: "Int. Conf. Parallel CFD", t: "conference" }
       ]},
       { city: "Osaka", lat: 34.69, lon: 135.50, items: [
-        { y: 2025, n: "UKFN SIG in NEMD", t: "keynote" },
-        { y: 2025, n: "UKFN SIG in NEMD", t: "conference" }
+        { y: 2025, n: "NEMD 2025 Conference", t: "keynote" },
+        { y: 2025, n: "NEMD 2025 Conference", t: "conference" }
       ]},
       { city: "Kyoto", lat: 35.01, lon: 135.77, items: [
         { y: 2024, n: "NANOBUBBLE 2024", t: "conference" }
@@ -1923,13 +1944,13 @@ main .level2.revealed {
         { y: 2016, n: "AIChE Annual Meeting", t: "conference" }
       ]},
       { city: "Bethlehem", lat: 40.63, lon: -75.37, items: [
-        { y: 2025, n: "Bubble Nucleation in Magmatic Systems", t: "invited" }
+        { y: 2025, n: "Bubble Nucleation in Magmatic Systems", t: "keynote" }
       ]}
     ];
 
     /* Online talks (no map marker, included in counts) */
     var onlineTalks = [
-      { y: 2022, n: "China University of Petroleum Summer School", t: "keynote" },
+      { y: 2022, n: "China University of Petroleum workshop (lectures)", t: "invited" },
       { y: 2020, n: "Sino-Japan-UK Frontiers in Phase Change Heat Transfer", t: "keynote" },
       { y: 2020, n: "APS Division of Fluid Dynamics", t: "conference" }
     ];
