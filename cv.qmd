@@ -71,6 +71,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
 ---
 
+## Public Engagement
+
+<div class="press-cards">
+<div class="press-card">
+<div class="press-year">2027</div>
+<div class="press-outlets">Royal Society Summer Science Exhibition, London</div>
+<div class="press-topic">"When Bubbles Bite", selected for the exhibition of 29 June to 4 July 2027, with Dr Duncan Dockar.</div>
+</div>
+<div class="press-card">
+<div class="press-year">2026</div>
+<div class="press-outlets"><a href="https://multiscaleflowx.github.io/when-bubbles-bite/">Edinburgh Science Festival</a></div>
+<div class="press-topic">"When Bubbles Bite", an interactive cavitation exhibit co-led with Dr Duncan Dockar, shown at Dynamic Earth, 10 to 13 April 2026.</div>
+</div>
+</div>
+
+---
+
 ## In the Press
 
 <div class="press-cards">

@@ -5,6 +5,7 @@ title: "Publications"
 <div class="pub-stats">
 <div class="pub-stat"><span class="pub-count" data-target="22">0</span><span class="pub-label">Journal Articles</span></div>
 <div class="pub-stat"><span class="pub-count" data-target="1">0</span><span class="pub-label">Workshop Paper</span></div>
+<div class="pub-stat"><span class="pub-count" data-target="1">0</span><span class="pub-label">Software</span></div>
 <div class="pub-stat"><span class="pub-count" data-target="1">0</span><span class="pub-label">Book Chapter</span></div>
 </div>
 
@@ -119,7 +120,7 @@ Sullivan P, Dockar D, <u>Pillai R</u>
 
 [17] **Nanoscale insights into vibration-induced heterogeneous ice nucleation**
 Chen P, <u>Pillai R</u>, Datta S
-<a href="https://www.rsc.org/journals-books-databases/about-journals/nanoscale/"><em>Nanoscale</em></a> 17, 14172 (2025) | [DOI](https://doi.org/10.1039/D5NR00326A) | [Data](https://datashare.ed.ac.uk/handle/10283/9012)
+<a href="https://www.rsc.org/journals-books-databases/about-journals/nanoscale/"><em>Nanoscale</em></a> 17, 14172–14182 (2025) | [DOI](https://doi.org/10.1039/D5NR00326A) | [Data](https://datashare.ed.ac.uk/handle/10283/9012)
 
 </div>
 </div>
@@ -329,6 +330,20 @@ Davidson MR, Berry JD, <u>Pillai R</u>, Harvie DJE
 **Scoring each decision, not just the loop: testing agents' scientific judgement in simulation discovery loops**
 <u>Pillai R</u>, Hermann A, Kirsz M, Hulikal Chakrapani T, He F
 <a href="https://nextgendiscloop.github.io/"><em>ELLIS UnConference 2026, Next Generation of Discovery Loops workshop</em></a> Paris, non-archival (2026) | [DOI](https://doi.org/10.5281/zenodo.24458686)
+
+</div>
+</div>
+
+---
+
+## Software
+
+<div class="pub-card">
+<div class="pub-text">
+
+**Looks Right: an open test of AI agents' scientific judgement in atomistic simulation**
+<u>Pillai R</u>
+Version 0.2.2 (2026) | [GitHub](https://github.com/RohitWPillai/looks-right) | [DOI](https://doi.org/10.5281/zenodo.23835984)
 
 </div>
 </div>

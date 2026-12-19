@@ -21,7 +21,7 @@ about:
     - icon: r-circle
       text: esearchGate
       href: https://www.researchgate.net/profile/Rohit-Pillai-2
-    - icon: building
+    - icon: bank2
       text: Edinburgh
       href: https://eng.ed.ac.uk/about/people/dr-rohit-pillai
     - icon: people-fill

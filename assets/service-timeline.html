@@ -18,22 +18,25 @@
       { title: 'Review & Examination', roles: [
         { title: 'ERC Expert Evaluator', body: 'European Research Council', desc: 'Expert evaluator for European Research Council grant proposals.', period: '2024\u2013present', tier: 'copper' },
         { title: 'EPSRC Peer Review College', body: 'UK Engineering & Physical Sciences Research Council', desc: 'College Member, reviewing proposals for UK research grants.', period: '2024\u2013present', tier: 'copper' },
+        { title: 'Executive Guest Editor', body: 'Applied Thermal Engineering, Elsevier special issue', desc: 'Sole guest editor of the special issue \u201cPredictive Modelling of Interfacial Heat and Mass Transfer at the Nanoscale\u201d.', period: '2026\u201327', tier: 'copper' },
         { title: 'External PhD Examiner', body: 'Imperial College London (2024) \u00b7 Brunel University (2026)', desc: 'Examine doctoral theses and conduct viva voce examinations.', period: '2024\u2013present', tier: 'rose' }
       ]},
       { title: 'Conference Organisation', roles: [
         { title: 'Conference Chair, NEMD 2026', body: '5th NEMD Conference, University of Edinburgh', desc: 'Chair of international conference on non-equilibrium molecular dynamics, covering multiphase flows, heat transfer, nucleation, and machine learning potentials.', period: '2026', tier: 'copper' },
-        { title: 'NEMD Summer School Director', body: 'University of Edinburgh / ARCHER2', desc: 'Two-day intensive school (39 participants) on NEMD fundamentals and machine learning potentials, with hands-on LAMMPS simulations on ARCHER2.', period: '2026', tier: 'rose' },
+        { title: 'NEMD Summer School Organiser and Lead', body: 'University of Edinburgh / Cirrus', desc: 'Two-day, ten-lecture school (39 participants) on NEMD fundamentals and machine learning potentials, with hands-on LAMMPS simulations on the Cirrus supercomputer; all practical materials are public.', period: '2026', tier: 'rose' },
+        { title: 'NEMD Community Website', body: 'International NEMD community website and mailing list', url: 'https://non-equilibrium-molecular-dynamics.github.io', desc: 'Maintains the community website and its mailing list: 175 members from about 60 institutions in at least 18 countries (December 2026).', period: '2026–present', tier: 'rose' },
         { title: 'Organising Committee, MNF 2025', body: 'Micro & Nano Flows Conference', desc: 'Member of organising committee for biennial international conference.', period: '2025', tier: 'lilac' },
-        { title: 'Organising Committee, NEMD 2024', body: '3rd NEMD Conference, London', desc: 'Member of organising committee for international conference on non-equilibrium molecular dynamics.', period: '2024', tier: 'lilac' }
+        { title: 'Co-organiser, NEMD 2024', body: '3rd UK Fluids Network SIG in NEMD meeting, Imperial College London', desc: 'Co-organised the third meeting of the UK Fluids Network special interest group on non-equilibrium molecular dynamics.', period: '2024', tier: 'lilac' }
       ]},
       { title: 'Committees & Advocacy', roles: [
         { title: 'Cross-College PDRA Lead', body: 'College of Science & Engineering, University of Edinburgh', desc: 'Chairs the cross-College PDRA Forum spanning all seven CSE Schools; leads staff and research-environment strategy for the postdoctoral community.', period: '2026\u2013present', tier: 'copper' },
         { title: 'PDRA Champion', body: 'School of Engineering, University of Edinburgh', desc: 'Advocate for postdoctoral researchers: welfare, career development, policy input at school level.', period: '2022\u20132026', tier: 'rose' },
+        { title: 'Colloquium Series Co-initiator', body: 'Edinburgh Fluid Dynamics Group · Schools of Engineering, Physics and Mathematics', desc: 'Cross-School seminar series published on Cassyni: 16 speakers and a community of 135 subscribers (December 2026).', period: '2023\u2013present', tier: 'rose' },
         { title: 'Staff Development Co-chair', body: 'School of Engineering, University of Edinburgh', desc: 'Co-chaired committee on staff training, mentoring schemes, and professional development.', period: '2022\u20132024', tier: 'rose' }
       ]},
       { title: 'Teaching & Mentoring', roles: [
         { title: 'Course Organiser, Thermofluids 3', body: 'School of Engineering, University of Edinburgh', desc: 'Redesigned third-year undergraduate course: MOOC-style videos, design-focused labs, physical demonstrations.', period: '2020\u20132024', tier: 'copper' },
-        { title: 'BEng/MEng Project Supervision', body: 'School of Engineering, University of Edinburgh', desc: '2\u20133 final-year projects annually on molecular dynamics, nanoscale heat transfer, and surface acoustics.', period: '2019\u2013present', tier: 'rose' },
+        { title: 'BEng/MEng Project Supervision', body: 'School of Engineering, University of Edinburgh', desc: '2\u20133 final-year projects annually on molecular dynamics, nanoscale heat transfer, and surface acoustics.', period: '2018\u2013present', tier: 'rose' },
         { title: 'Engineering Mathematics 2A', body: 'School of Engineering, University of Edinburgh', desc: 'Second-year course covering differential equations and linear algebra for engineers.', period: '2018\u20132023', tier: 'lilac' }
       ]}
     ];
@@ -84,7 +87,16 @@
 
         var bodyEl = document.createElement('div');
         bodyEl.className = 'dc-body';
-        bodyEl.textContent = role.body;
+        if (role.url) {
+          var bodyLink = document.createElement('a');
+          bodyLink.href = role.url;
+          bodyLink.target = '_blank';
+          bodyLink.rel = 'noopener';
+          bodyLink.textContent = role.body;
+          bodyEl.appendChild(bodyLink);
+        } else {
+          bodyEl.textContent = role.body;
+        }
         card.appendChild(bodyEl);
 
         // Expandable detail (shown on hover/focus)

@@ -20,7 +20,10 @@
     var ACTIVE_OPACITY = 1.0, FADED_OPACITY = 0.45;
     var ACTIVE_BOND = 0.35, FADED_BOND = 0.10;
     var BOND_WIDTH_ACTIVE = 2.5, BOND_WIDTH_MIN = 1.2;
-    var YEAR_MIN = 2018, YEAR_MAX = 2026;
+    // Today's date; ?asof=YYYY-MM-DD previews the page as it will look on that date
+    var ASOF = (window.location.search.match(/[?&]asof=(\d{4}-\d{2}-\d{2})/) || [])[1];
+    var NOW = ASOF ? new Date(ASOF + 'T12:00:00') : new Date();
+    var YEAR_MIN = 2018, YEAR_MAX = Math.max(2026, NOW.getFullYear());
 
     var COLORS = {
       copper:  { light: '#e8a080', base: '#c07050', dark: '#784030', glow: 'rgba(192,112,80,0.3)' },
@@ -38,11 +41,15 @@
       { id: 'sd', name: 'Saikat Datta', role: 'Postdoc \u2192 Leverhulme ECF \u2192 PI', topic: 'Acoustothermal nanobubbles', startYear: 2018, endYear: 2024, now: 'Senior Lecturer, Swansea University', url: 'https://www.swansea.ac.uk/staff/saikat.datta/', photo: 'images/team/sd.jpg', color: 'lilac', r: POSTDOC_R, roles: [{ from: 2018, to: 2024, color: 'lilac' }, { from: 2025, to: null, color: 'copper' }] },
       { id: 'sm', name: 'Sritay Mistry', role: 'PhD Student', topic: 'Flows through nanomaterials', startYear: 2018, endYear: 2022, now: 'PDRA, Brunel University', url: 'https://multiscaleflowx.github.io/team/mistry-sritay/', photo: 'images/team/sm.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2018, to: 2022, color: 'slate' }, { from: 2023, to: null, color: 'lilac' }] },
       { id: 'ps', name: 'Patrick Sullivan', role: 'PhD \u2192 PDRA \u2192 PI', topic: 'Formation and growth of vapour bubbles', startYear: 2019, endYear: 2023, now: 'Asst. Professor, Durham University', url: 'https://www.durham.ac.uk/staff/patrick-j-sullivan/', photo: 'images/team/ps.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2019, to: 2023, color: 'slate' }, { from: 2024, to: 2025, color: 'lilac' }, { from: 2026, to: null, color: 'copper' }] },
-      { id: 'ae', name: 'Abdullah El-Rifai', role: 'PhD Student', topic: 'Thermal resistance at liquid-solid interfaces', startYear: 2020, endYear: 2024, now: 'Renewables Consultant, Wood PLC', url: 'https://uk.linkedin.com/in/abdullahelrifai', photo: 'images/team/ae.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2020, to: 2024, color: 'slate' }, { from: 2025, to: null, color: 'neutral' }] },
+      { id: 'ae', name: 'Abdullah El-Rifai', role: 'PhD Student', topic: 'Thermal resistance at liquid-solid interfaces', startYear: 2020, endYear: 2024, now: 'Renewable Energy Consultant, Wood Plc', url: 'https://uk.linkedin.com/in/abdullahelrifai', photo: 'images/team/ae.jpg', color: 'slate', r: PHD_R, roles: [{ from: 2020, to: 2024, color: 'slate' }, { from: 2025, to: null, color: 'neutral' }] },
       { id: 'pc', name: 'Pengxu Chen', role: 'PhD Student', topic: 'Nanoscale vibrations to reduce surface icing', startYear: 2022, endYear: 2026, url: 'https://multiscaleflowx.github.io/team/chen-pengxu/', photo: 'images/team/pc.jpg', color: 'slate', r: PHD_R },
       { id: 'tc', name: 'Thejas Chakrapani', role: 'Postdoc', topic: 'Spectral heat flows at solid-liquid interfaces', startYear: 2024, endYear: null, url: 'https://multiscaleflowx.github.io/team/thejas-hulikal-chakrapani/', photo: 'images/team/tc.png', color: 'lilac', r: POSTDOC_R },
       { id: 'zl', name: 'Zhaolun Li', role: 'PhD Student', topic: 'Machine learning potentials for solid-liquid interfaces', startYear: 2025, endYear: null, url: 'https://multiscaleflowx.github.io/team/zhaolun-li/', photo: 'images/team/zl.jpg', color: 'slate', r: PHD_R }
     ];
+    // A member given startDate: 'YYYY-MM-DD' stays hidden until that day
+    members = members.filter(function(m) {
+      return !m.startDate || NOW >= new Date(m.startDate + 'T00:00:00');
+    });
 
     // ===== Dynamic layout: positions computed per-year in updateForYear =====
     var ANGLE_LERP = 0.10;
@@ -444,8 +451,8 @@
         // Classify state
         if (year < m.startYear) {
           m.state = 'unborn';
-        // In the latest year, someone who left that year already shows as alumni
-        } else if (m.endYear === null || year < m.endYear || (year === m.endYear && year < YEAR_MAX)) {
+        // A member stays on the team ring through the calendar year they leave
+        } else if (m.endYear === null || year <= m.endYear) {
           m.state = 'active';
           innerList.push(m);
         } else {

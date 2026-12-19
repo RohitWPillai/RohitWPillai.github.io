@@ -24,6 +24,12 @@ My research uses molecular simulation to understand interfacial phenomena that g
 
 ---
 
+## AI Agents in Simulation
+
+Before a simulation's number is used, a scientist must judge it: did the run go on long enough, is the number the quantity it is reported to be. AI agents are starting to make that judgement, and the people overseeing them need to know where it fails. An emerging research interest of mine is testing this: [Looks Right](https://github.com/RohitWPillai/looks-right) scores an agent's judgement of finished molecular dynamics runs against an answer key, and the [ELLIS 2026 workshop paper](https://doi.org/10.5281/zenodo.24458686) argues that each decision in a simulation discovery loop should be scored on its own, against an answer fixed in advance.
+
+---
+
 ## Group Website
 
 For more details on our research activities, visit the [mfX Group Website](https://multiscaleflowx.github.io/).

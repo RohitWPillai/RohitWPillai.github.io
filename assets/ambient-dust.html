@@ -173,50 +173,9 @@
       requestAnimationFrame(loop);
     }
 
-    /* Toggle button — 4 modes: 0=off, 1=no trail (default), 2=fading trail, 3=permanent trail */
-    var PREF_KEY = 'ambient-dust-v3';
-    var MODE_LABELS = ['Off', 'Particles', 'Trails', 'Permanent'];
-    var stored = parseInt(localStorage.getItem(PREF_KEY), 10);
-    var dustMode = (stored >= 0 && stored <= 3) ? stored : 1;
-
-    var btn = document.createElement('button');
-    btn.className = 'ambient-toggle';
-    btn.setAttribute('aria-label', 'Cycle particle mode');
-    /* Inline SVG atom icon — three elliptical orbits + central dot */
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>';
-    /* Insert into navbar-tools (right side, left of search icon) */
-    var toolsEl = document.querySelector('.quarto-navbar-tools');
-    if (toolsEl) {
-      toolsEl.appendChild(btn);
-    } else {
-      var searchEl = document.getElementById('quarto-search');
-      if (searchEl) searchEl.parentNode.insertBefore(btn, searchEl);
-    }
-
-    function clearTrails() {
-      particles.forEach(function(p) { p.trail = []; });
-    }
-
+    /* Fixed mode: particles with no trail (the navbar toggle that cycled the modes was removed) */
+    var dustMode = 1;
     var loopScheduled = false;
-
-    function applyState() {
-      var off = dustMode === 0;
-      canvas.style.display = off ? 'none' : '';
-      running = !off;
-      btn.classList.toggle('off', off);
-      btn.title = MODE_LABELS[dustMode];
-      if (dustMode <= 1) clearTrails();
-      if (running && !loopScheduled) {
-        loopScheduled = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    btn.addEventListener('click', function() {
-      dustMode = (dustMode + 1) % 4;
-      localStorage.setItem(PREF_KEY, dustMode);
-      applyState();
-    });
 
     init();
     window.addEventListener('resize', resize);
@@ -224,7 +183,7 @@
     document.addEventListener('visibilitychange', function() {
       if (document.hidden) {
         running = false;
-      } else if (dustMode > 0) {
+      } else {
         running = true;
         if (!loopScheduled) {
           loopScheduled = true;
@@ -233,7 +192,8 @@
       }
     });
 
-    applyState();
+    loopScheduled = true;
+    requestAnimationFrame(loop);
   });
 })();
 </script>

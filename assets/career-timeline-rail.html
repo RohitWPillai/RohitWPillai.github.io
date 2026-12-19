@@ -11,6 +11,11 @@
     if (!container) return;
 
     // ===== Configuration =====
+    // Today's date; ?asof=YYYY-MM-DD previews the page as it will look on that date
+    var ASOF = (window.location.search.match(/[?&]asof=(\d{4}-\d{2}-\d{2})/) || [])[1];
+    var NOW = ASOF ? new Date(ASOF + 'T12:00:00') : new Date();
+    function isLive(d) { return !d.from || NOW >= new Date(d.from + 'T00:00:00'); }
+
     var W = 750, H = 480;
     var LINE_W = 8;
     var STOP_R = 11;
@@ -23,7 +28,8 @@
     var FOLD_EXT = 20;
     var FOLD_R = 45;
     // No Brownian motion — static rail map (not atoms)
-    var ROW1_Y = 130, ROW2_Y = 350;
+    var ROW_Y = [130, 350, 570];
+    var ROW1_Y = ROW_Y[0];
     var X_PAD = 80;
     var COLS = 5;
     var COL_W = (W - 2 * X_PAD) / (COLS - 1);
@@ -56,12 +62,15 @@
       { year: 2023, color: 'rose', row: 1, col: 3,
         tip: 'Lecturer then Senior Lecturer, University of Edinburgh. Promoted 1 August 2023.' },
       { year: 2024, color: 'copper', row: 1, col: 2,
-        tip: 'Senior Lecturer in Mechanical Engineering. ERC Starting Grant awarded August 2024.' },
+        tip: 'Senior Lecturer in Mechanical Engineering. ERC Starting Grant NANO-COOL started in September 2024.' },
       { year: 2025, color: 'copper', row: 1, col: 1,
         tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Research visits to Japan (Osaka, Tokyo, Tsukuba, Fukuoka).' },
       { year: 2026, color: 'copper', row: 1, col: 0,
-        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Chair of 5th NEMD Conference and Summer School.' }
-    ];
+        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Chair of 5th NEMD Conference and Summer School.' },
+      // from: the entry stays hidden until that day
+      { year: 2027, color: 'copper', row: 2, col: 0, from: '2027-01-01',
+        tip: 'Senior Lecturer in Mechanical Engineering, University of Edinburgh. Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena.' }
+    ].filter(isLive);
 
     var transitions = [
       { fromYear: 2018, toYear: 2019, frac: 0.75, fromColor: 'lilac', toColor: 'rose',
@@ -78,7 +87,7 @@
       { yearFrac: 2018.75, side: -1, label: 'BBC Scotland \u00b7 national press', url: 'https://www.bbc.co.uk/news/uk-scotland-edinburgh-east-fife-45471403',
         tip: 'Acoustothermal atomization paper covered by BBC Scotland, The Times, Daily Express, Metro, The Sun, September 2018.' },
       { yearFrac: 2019.08, side: 1,  label: 'EPSRC eCSE (\u00a3100K)', extraLen: 30,
-        tip: 'First PI grant: EPSRC Embedded CSE programme for efficient multi-scale simulations, January 2019.' },
+        tip: 'First grant (Co-I): EPSRC Embedded CSE programme for efficient multi-scale simulations, January 2019.' },
       { yearFrac: 2021.08, side: 1,  label: 'Leverhulme Fellows \u00d72',
         tip: 'Both supervised postdocs (Datta, Perumanath) awarded Leverhulme Trust Early Career Fellowships, January 2021.' },
       { yearFrac: 2021.17, side: -1, label: 'Nanobubble press', url: 'https://www.eurekalert.org/news-releases/691043',
@@ -86,19 +95,24 @@
       { yearFrac: 2022.75, side: 1,  label: 'PDRA Champion',
         tip: 'Appointed PDRA Champion for the School of Engineering, advocate for postdoc welfare and career development, September 2022.' },
       { yearFrac: 2023.58, side: 1,  label: 'Cicada press', url: 'https://theconversation.com/cicadas-could-hold-the-secret-to-self-cleaning-surfaces-new-study-207435',
-        tip: 'Self-cleaning cicada wing paper covered by The Conversation, Phys.org, TechXplore, July 2023.' },
+        tip: 'Self-cleaning cicada wing paper covered by Phys.org and TechXplore, with an invited article in The Conversation by a postdoc in my group, 2023.' },
       { yearFrac: 2024.08, side: -1, label: 'ERC Evaluator \u00b7 EPSRC College',
         tip: 'Appointed ERC Expert Evaluator and EPSRC Peer Review College member, January 2024.' },
       { yearFrac: 2024.67, side: 1,  label: 'ERC Starting Grant (\u00a31.27M)',
-        tip: 'Awarded ERC Starting Grant NANO-COOL (2024\u20132029, \u00a31,270,000) for nanoscale cooling research, August 2024.' },
+        tip: 'ERC Starting Grant NANO-COOL (2023 call; \u00a31,270,000; 1 September 2024 to 31 August 2029) for nanoscale cooling research.' },
       { yearFrac: 2026, side: 1,  label: 'NEMD Conference Chair', extraLen: 30,
-        tip: 'Chair of 5th NEMD Conference, Edinburgh, July 2026.' }
-    ];
+        tip: 'Chair of 5th NEMD Conference, Edinburgh, July 2026.' },
+      { yearFrac: 2027, side: 1,  label: 'GRC Keynote', from: '2027-01-01',
+        tip: 'Keynote at the Gordon Research Conference on Micro and Nanoscale Phase Change Phenomena, Tuscany, January 2027.' },
+      { yearFrac: 2027, side: 1,  label: 'Royal Society Summer Science Exhibition', from: '2027-01-01',
+        tip: 'When Bubbles Bite selected for the Royal Society Summer Science Exhibition 2027 (London, 29 June to 4 July 2027), with Dr Duncan Dockar.' }
+    ].filter(isLive);
 
     // ===== Compute static positions =====
     yearData.forEach(function(d) {
       d.ex = X_PAD + d.col * COL_W;
-      d.ey = d.row === 0 ? ROW1_Y : ROW2_Y;
+      d.ey = ROW_Y[d.row];
+      if (ROW_Y[d.row] + 130 > H) H = ROW_Y[d.row] + 130;
     });
 
     var yearMap = {};
@@ -308,7 +322,9 @@
     function hideTip() { tooltip.classList.remove('visible'); }
 
     // ===== Rail backbone (static) =====
-    var foldIdx = 4;
+    // A fold joins two rows: it turns right at the last column and left at the first
+    function isFold(from, to) { return from.row !== to.row; }
+    function foldDir(from) { return from.col === 0 ? -1 : 1; }
 
     function findTransition(fromYear, toYear) {
       for (var i = 0; i < transitions.length; i++) {
@@ -322,15 +338,16 @@
       var trans = findTransition(from.year, to.year);
       var segEls = [];
 
-      if (i === foldIdx) {
+      if (isFold(from, to)) {
         var path = document.createElementNS(NS, 'path');
         var fx = from.ex, fy1 = from.ey, fy2 = to.ey;
+        var fd = foldDir(from), sweep = fd > 0 ? 1 : 0;
         path.setAttribute('d',
           'M ' + fx + ' ' + fy1 +
-          ' L ' + (fx + FOLD_EXT) + ' ' + fy1 +
-          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 1 ' + (fx + FOLD_EXT + FOLD_R) + ' ' + (fy1 + FOLD_R) +
-          ' L ' + (fx + FOLD_EXT + FOLD_R) + ' ' + (fy2 - FOLD_R) +
-          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 1 ' + (fx + FOLD_EXT) + ' ' + fy2 +
+          ' L ' + (fx + fd * FOLD_EXT) + ' ' + fy1 +
+          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 ' + sweep + ' ' + (fx + fd * (FOLD_EXT + FOLD_R)) + ' ' + (fy1 + FOLD_R) +
+          ' L ' + (fx + fd * (FOLD_EXT + FOLD_R)) + ' ' + (fy2 - FOLD_R) +
+          ' A ' + FOLD_R + ' ' + FOLD_R + ' 0 0 ' + sweep + ' ' + (fx + fd * FOLD_EXT) + ' ' + fy2 +
           ' L ' + fx + ' ' + fy2);
         path.setAttribute('fill', 'none');
         path.setAttribute('stroke', COLORS[from.color]);
@@ -550,24 +567,25 @@
 
     for (var pi = 0; pi < yearData.length - 1; pi++) {
       var pf = yearData[pi], pt = yearData[pi + 1];
-      if (pi === foldIdx) {
-        var extX = pf.ex + FOLD_EXT;
+      if (isFold(pf, pt)) {
+        var pd = foldDir(pf);
+        var extX = pf.ex + pd * FOLD_EXT;
         pathDist += FOLD_EXT;
         pathWaypoints.push({ x: extX, y: pf.ey, dist: pathDist });
         var cx1 = extX, cy1 = pf.ey + FOLD_R, arcLen = Math.PI * FOLD_R / 2;
         for (var s = 1; s <= 12; s++) {
           var angle = -Math.PI / 2 + s * (Math.PI / 2) / 12;
           pathDist += arcLen / 12;
-          pathWaypoints.push({ x: cx1 + FOLD_R * Math.cos(angle), y: cy1 + FOLD_R * Math.sin(angle), dist: pathDist });
+          pathWaypoints.push({ x: cx1 + pd * FOLD_R * Math.cos(angle), y: cy1 + FOLD_R * Math.sin(angle), dist: pathDist });
         }
         var vertLen = (pt.ey - FOLD_R) - (pf.ey + FOLD_R);
         pathDist += vertLen;
-        pathWaypoints.push({ x: extX + FOLD_R, y: pt.ey - FOLD_R, dist: pathDist });
+        pathWaypoints.push({ x: extX + pd * FOLD_R, y: pt.ey - FOLD_R, dist: pathDist });
         var cx2 = extX, cy2 = pt.ey - FOLD_R;
         for (var s = 1; s <= 12; s++) {
           var angle = s * (Math.PI / 2) / 12;
           pathDist += arcLen / 12;
-          pathWaypoints.push({ x: cx2 + FOLD_R * Math.cos(angle), y: cy2 + FOLD_R * Math.sin(angle), dist: pathDist });
+          pathWaypoints.push({ x: cx2 + pd * FOLD_R * Math.cos(angle), y: cy2 + FOLD_R * Math.sin(angle), dist: pathDist });
         }
         pathDist += FOLD_EXT;
         pathWaypoints.push({ x: pt.ex, y: pt.ey, dist: pathDist, si: pi + 1 });

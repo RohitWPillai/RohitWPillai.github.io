@@ -7,3 +7,6 @@ CLAUDE.md
 .claude*
 handoffs/
 *.agent-run-log*
+
+# working material never goes in a public repo (agent-inbox reply briefs land here)
+CORRESPONDENCE/
